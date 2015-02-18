@@ -43,6 +43,9 @@ Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wik
       `-DMAKE_VATES=FALSE \`  
       `-DMACPORTS=TRUE \`  
       `-DCMAKE_INSTALL_PREFIX=path_where_to_install_mantid  /path_to_repository/mantid/Code/Mantid`
-
+5. Pay attention that packaging of the documentaion and VATES support are switched off. I did not manage to build them for the moment.
+6. Build mantid running `make` or `make -j number_of_threads`
+7. You may create the dmg package running the `make package` command
+8. You may also install Mantid using the `make install` command. Warning: if you do not want to install Mantid in /Applications, correct the CMAKE_INSTALL_PREFIX in the cmake_install.cmake file in your build directory.
 
 
