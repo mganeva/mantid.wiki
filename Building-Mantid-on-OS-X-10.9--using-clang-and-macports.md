@@ -9,9 +9,16 @@ Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wik
     * libNeXus: macports do not contain libNeXus. 
         1. You should download the source code from the developers website http://download.nexusformat.org/kits/
         2. Build and install it:  
-        `$ ./configure —prefix=/opt/local`  
-        `$ make`  
-        `$ sudo make install`  
+        `% ./configure —prefix=/opt/local`  
+        `% make`  
+        `% sudo make install`  
         3. Warning: libNeXus must be recompiled after update of the macports. Otherwise it will depend on the non-existent libraries.
+    * jsoncpp: mantid/Code/Mantid/Framework/DataObjects/src/NoShape.cpp line 3 contains:  
+     `#include <jsoncpp/json/json.h>`  
+   but in mac ports there is no ‘jsoncpp’ folder in the `/opt/local/include`, `json.h` is located in `/opt/local/include/json`. As a temporary solution, you may create a symbolic link:  
+    `$ sudo mkdir /opt/local/include/jsoncpp`  
+    `$ cd /opt/local/include/jsoncpp`  
+    `$ sudo ln -s ../json`  
+
 
 
