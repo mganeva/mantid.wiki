@@ -16,9 +16,33 @@ Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wik
     * jsoncpp: mantid/Code/Mantid/Framework/DataObjects/src/NoShape.cpp line 3 contains:  
      `#include <jsoncpp/json/json.h>`  
    but in mac ports there is no ‘jsoncpp’ folder in the `/opt/local/include`, `json.h` is located in `/opt/local/include/json`. As a temporary solution, you may create a symbolic link:  
-    `$ sudo mkdir /opt/local/include/jsoncpp`  
-    `$ cd /opt/local/include/jsoncpp`  
-    `$ sudo ln -s ../json`  
+    `% sudo mkdir /opt/local/include/jsoncpp`  
+    `% cd /opt/local/include/jsoncpp`  
+    `% sudo ln -s ../json`  
+4. Run cmake. It may be needed to specify the compiler as well as the path to include files. I use the following cmake options:
+    `cmake  -DCMAKE_C_COMPILER=/usr/bin/clang \`  
+      `-DCMAKE_CXX_COMPILER=/usr/bin/clang++ -G 'Unix Makefiles' \`  
+      `-DCMAKE_PREFIX_PATH=/opt/local \`  
+      `-DCMAKE_BUILD_TYPE=Release \`  
+      `-DENABLE_CPACK=True \`  
+      `-DPOCO_INCLUDE_DIR=/opt/local/include \`  
+      `-DQWTPLOT3D_INCLUDE_DIR=/opt/local/include/qwtplot3d \`  
+      `-DJSONCPP_INCLUDE_DIR=/opt/local/include \`  
+      `-DOPENCASCADE_INCLUDE_DIR=/opt/local/include/oce \`  
+      `-DPYTHON_INCLUDE_DIR=/opt/local/Library/Frameworks/Python.framework/Headers \`  
+      `-DSIP_INCLUDE_DIR=/opt/local/Library/Frameworks/Python.framework/Headers \`  
+      `-DPYTHON_NUMPY_INCLUDE_DIR=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/numpy/core/include \`  
+      `-DPYTHON_EXECUTABLE=/opt/local/bin/python \`  
+      `-DPYLINT_EXECUTABLE=/opt/local/bin/pylint-2.7 \`  
+      `-DSPHINX_EXECUTABLE=/opt/local/bin/sphinx-build-2.7 \`  
+      `-DPACKAGE_DOCS=FALSE \`  
+      `-DDOCS_HTML=TRUE \`  
+      `-DPYQT4_PATH=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/PyQt4 \`  
+      `-DSITEPACKAGES_PATH=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages \`  
+      `-DOPENSSL_ROOT_DIR=/opt/local \`  
+      `-DMAKE_VATES=FALSE \`  
+      `-DMACPORTS=TRUE \`  
+      `-DCMAKE_INSTALL_PREFIX=path_where_to_install_mantid  /path_to_repository/mantid/Code/Mantid`
 
 
 
