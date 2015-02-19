@@ -1,6 +1,6 @@
 ### Disclaimer
 
-This instruction considers that you either use macports or need them for your other development projects. It also considers that you need to compile Mantid by yourself. In other cases please either download a Mantid dmg package from http://download.mantidproject.org/ or follow the instructions [how to build Mantid with homebrew](https://github.com/mantidproject/mantid/wiki/Building-Mantid-on-OS-X-10.9-&-10.10-using-clang-and-Xcode). Warning: it is not recommended to have both, homebrew and macports installed simultaneously on one mac.
+This instruction considers that you either use macports or need them for your other development projects. It also considers that you need to compile Mantid by yourself. In other cases please either [download a Mantid dmg package] (http://download.mantidproject.org/) or follow the instructions [how to build Mantid with homebrew](https://github.com/mantidproject/mantid/wiki/Building-Mantid-on-OS-X-10.9-&-10.10-using-clang-and-Xcode). Warning: it is not recommended to have both, homebrew and macports installed simultaneously on one mac.
 
 ### Instruction
 
@@ -13,12 +13,13 @@ Mantid prerequisites can be found for example [here] (https://github.com/mantidp
     * By default, POCO libraries in macports are missing libCrypto and libNetSSL. If you have the POCO libraries already installed, uninstall them: `sudo port uninstall poco`, then install as: `sudo port install poco +ssl`
     * Install OpenCascade libraries as: `sudo port install oce -tbb`
     * libNeXus: macports do not contain libNeXus. 
-        1. You should download the source code from the developers website http://download.nexusformat.org/kits/
+        1. Download the source code from the [developers website] (http://download.nexusformat.org/kits/)
         2. Build and install it:  
         `% ./configure —prefix=/opt/local`     
         `% make`     
         `% sudo make install`  
-        3. Warning: libNeXus must be recompiled after update of the macports. Otherwise it will depend on some non-existent libraries.
+        You may need to install additional packages to be able to build libNeXus.
+        3. Warning: libNeXus must be recompiled after update of the macports if it's dependencies have been updated. Otherwise it may depend on some non-existent libraries.
     * jsoncpp: mantid/Code/Mantid/Framework/DataObjects/src/NoShape.cpp line 3 contains:  
      `#include <jsoncpp/json/json.h>`  
    but in macports there is no ‘jsoncpp’ folder in the `/opt/local/include`, `json.h` is located in `/opt/local/include/json`. As a temporary solution, you may create a symbolic link:  
