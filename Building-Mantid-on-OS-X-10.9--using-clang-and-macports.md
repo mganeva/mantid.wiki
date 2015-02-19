@@ -1,10 +1,10 @@
 1. Install Xcode and macports following the instructions on https://guide.macports.org/chunked/installing.html
 
-2. Install Mantid prerequlistes via `sudo port install package_name `
-Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wiki/Building-Mantid-on-OS-X-10.9-&-10.10-using-clang-and-Xcode
+2. Install Mantid prerequisites via `sudo port install package_name `
+Mantid prerequisites can be found in https://github.com/mantidproject/mantid/wiki/Building-Mantid-on-OS-X-10.9-&-10.10-using-clang-and-Xcode
 
 3. Things to take care about:
-    * By default, POCO libraries in macports are missing libCrypto and libNetSSL. If you have the POCO libraries already installed, uninstall it: `sudo port uninstall poco`, then install as: `sudo port install poco +ssl`
+    * By default, POCO libraries in macports are missing libCrypto and libNetSSL. If you have the POCO libraries already installed, uninstall them: `sudo port uninstall poco`, then install as: `sudo port install poco +ssl`
     * Install OpenCascade libraries as: `sudo port install oce -tbb`
     * libNeXus: macports do not contain libNeXus. 
         1. You should download the source code from the developers website http://download.nexusformat.org/kits/
@@ -12,10 +12,10 @@ Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wik
         `% ./configure —prefix=/opt/local`  
         `% make`  
         `% sudo make install`  
-        3. Warning: libNeXus must be recompiled after update of the macports. Otherwise it will depend on the non-existent libraries.
+        3. Warning: libNeXus must be recompiled after update of the macports. Otherwise it will depend on some non-existent libraries.
     * jsoncpp: mantid/Code/Mantid/Framework/DataObjects/src/NoShape.cpp line 3 contains:  
      `#include <jsoncpp/json/json.h>`  
-   but in mac ports there is no ‘jsoncpp’ folder in the `/opt/local/include`, `json.h` is located in `/opt/local/include/json`. As a temporary solution, you may create a symbolic link:  
+   but in macports there is no ‘jsoncpp’ folder in the `/opt/local/include`, `json.h` is located in `/opt/local/include/json`. As a temporary solution, you may create a symbolic link:  
     `% sudo mkdir /opt/local/include/jsoncpp`  
     `% cd /opt/local/include/jsoncpp`  
     `% sudo ln -s ../json`  
@@ -43,7 +43,7 @@ Mantid prerequlistes can be found in https://github.com/mantidproject/mantid/wik
       `-DMAKE_VATES=FALSE \`  
       `-DMACPORTS=TRUE \`  
       `-DCMAKE_INSTALL_PREFIX=path_where_to_install_mantid  /path_to_repository/mantid/Code/Mantid`
-5. Pay attention that packaging of the documentaion and VATES support are switched off. I did not manage to build them for the moment.
+5. Pay attention that packaging of the documentation and VATES support are switched off. I did not manage to build them for the moment.
 6. Build mantid running `make` or `make -j number_of_threads`
 7. You may create the dmg package running the `make package` command
 8. You may also install Mantid using the `make install` command. Warning: if you do not want to install Mantid in /Applications, correct the CMAKE_INSTALL_PREFIX in the cmake_install.cmake file in your build directory.
